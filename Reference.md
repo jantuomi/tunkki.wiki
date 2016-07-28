@@ -7,7 +7,7 @@ _tunkki_ uses snappy Polish notation for its syntax. An example of it at work:
 
     func main as
         decl myvar
-        set myvar+ 1 2
+        set myvar + 1 2
         output? myvar!
     end
 
