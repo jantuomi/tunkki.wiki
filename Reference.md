@@ -49,6 +49,30 @@ Example:
 
     /* Output: hello */
 
+#### Builtins
+_tunkki_ has a builtin function library containing useful functions.
+
 #### Return values  
 Functions return the last evaluated value.
 
+### Types
+In release v0.1, _tunkki_ supports the following types:
+* Integer
+* Double
+* String
+* Boolean
+* Void
+* List
+* Object
+
+#### Casting
+_tunkki_ doesn't do implicit type casts. The builtin function library contains functions for explicit casts between the core types.
+
+### Control structures
+To execute a block if a value is true, use `if - end`.
+Example:
+
+    dset my_list list? 1 2 3!
+    if contains? my_list 1! then
+        output? "yep it's there"!
+    end
