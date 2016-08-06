@@ -1,15 +1,16 @@
 ### Design
 #### Features  
-_tunkki_ is a weakly typed interpreter language with support for simple object-oriented paradigms.
+_tunkki_ is a weakly typed interpreter language that implements both functional and  object-oriented paradigms.
 
 #### Syntax
 _tunkki_ uses snappy Polish notation for its syntax. An example of it at work:
 
-    func main as
-        decl myvar
-        set myvar + 1 2
+    dset main @|
+        dset myvar + 1 2
         output? myvar!
-    end
+    !
+
+    main?!
 
     /* Output: 3 */
 
@@ -31,12 +32,18 @@ Example:
 
 ### Functions
 #### Defining functions
-To create a new function use the `func - as - end` syntax.
+All functions are anonymous callable variables.  
+To create a new callable use the `@ parameters | body !` syntax.  
+`@` starts a callable definition, after which arguments are listed in order.  
+`|` starts a callable body.  
+The callable definition ends at `!`. 
+
+The anonymous callable can be stored in a variable.
 Example:
 
-    func my_function parameter1 parameter2 as
+    dset my_function @ parameter1 parameter2 |        
         output? + parameter1 parameter2!
-    end
+    !
 
     /* my_function now sums two parameters and outputs the result */
 
@@ -64,15 +71,31 @@ In release v0.1, _tunkki_ supports the following types:
 * Void
 * List
 * Object
+* Callable
 
 #### Casting
-_tunkki_ doesn't do implicit type casts. The builtin function library contains functions for explicit casts between the core types.
+_tunkki_ doesn't do implicit type casts. The builtin module _cast_ contains functions for explicit casts between the core types.
 
 ### Control structures
-To execute a block if a value is true, use `if - end`.
+To execute a block if a value is true, use the _if_ function.  
+_If_ takes two parameters: a boolean condition and a callable to invoke if the condition is true.
 Example:
 
     dset my_list list? 1 2 3!
-    if contains? my_list 1! then
+    if? contains? my_list 1! @|
         output? "yep it's there"!
-    end
+    !!
+
+### Modules
+To run external _tunkki_ scripts, use the _include_ function. For example:
+
+    include? "my_external_script.tunkki"!
+
+The previous example would execute the script and create a new object variable called `my_external_script` containing the external script's functions and state.
+
+Builtin _tunkki_ modules can be included in a similar fashion, e.g.
+
+    include? "math"!
+    math: pow? 10 3!
+
+    /* Outputs: 1000 */
